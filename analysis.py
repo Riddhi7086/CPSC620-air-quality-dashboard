@@ -22,6 +22,7 @@ def load_data(file_path="data/AirQualityUCI.csv"):
     try:
         # Load data with semicolon separator
         df = pd.read_csv(file_path, sep=';')
+        df.replace(-200, np.nan, inplace=True)
         
         # Remove empty columns (the dataset has trailing semicolons)
         df = df.dropna(axis=1, how='all')
